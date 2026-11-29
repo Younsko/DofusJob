@@ -249,7 +249,7 @@ export function exportRouteText(plan) {
     `${Math.round(plan.totals.totalXp)} XP - ${plan.totals.rawQuantity} nodes - ${Math.round(plan.totals.minutes)} min`,
     plan.start
       ? `Départ choisi: ${travelCommand(plan.start)}`
-      : `Départ optimal: ${plan.route[0] ? travelCommand(plan.route[0]) : 'aucun'}`,
+      : `Premier arrêt conseillé: ${plan.route[0] ? travelCommand(plan.route[0]) : 'aucun'}`,
     ''
   ];
 
