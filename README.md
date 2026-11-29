@@ -1,34 +1,41 @@
 # DofusJob
 
-Planificateur de boucles de recolte Dofus, pense pour maximiser l'XP par minute ou la quantite d'une ressource ciblee.
+Planificateur de boucles de récolte pour les métiers de Dofus. Il estime un itinéraire selon les ressources, les niveaux de métiers et le point de départ, avec deux objectifs : gagner de l'XP ou récolter une ressource choisie.
 
 ## Fonctionnement
 
-- Choix du metier principal, du niveau et de metiers secondaires facultatifs.
-- Deux objectifs : `XP maximale` ou `Ressource ciblee`.
-- Calcul par XP cumulee des nodes, temps de recolte, deplacement map par map, zaaps et transporteurs.
-- Itineraire complet avec une commande `/travel x y` copiable pour chaque map.
-- Quantites exactes par ressource et identifiants des cellules de recolte.
-- Carte raster du Monde des Douze avec zoom, drag, cases de route et apercu reel de la map active.
-- Interface responsive, testee sur desktop et mobile.
+- Choisis un métier principal, son niveau et, si besoin, des métiers secondaires.
+- Sélectionne l'objectif XP ou une ressource cible.
+- Consulte les spots et les ressources disponibles selon tes niveaux.
+- Génère une boucle avec les trajets à pied, les zaaps et les transporteurs pris en charge par les données.
+- Copie les commandes `/travel x y` et les quantités estimées de chaque ressource.
+- Explore la carte du Monde des Douze avec zoom, déplacement et aperçu de la map active.
 
-## Donnees
+## Comment l'itinéraire est estimé
 
-Le fichier `src/generated/dofusData.js` est genere avec :
+Le calcul est une heuristique gloutonne : à chaque étape, il choisit le spot au meilleur score local, en combinant XP par durée estimée, diversité des ressources et proximité avec l'étape précédente. Il ne compare pas toutes les permutations de spots et ne garantit donc pas l'itinéraire globalement optimal.
 
-- la release Dofusdude `dofus3-main` 3.6.6.6 pour les maps, sous-zones, skills, traductions et zaaps ;
-- l'API Dofusdude pour les noms et icones des ressources ;
-- l'API DofusDB `recoltables2` pour les positions et quantites exactes des nodes par map et cellule.
+Les durées sont des approximations définies dans le planificateur : 2,8 secondes par déplacement de map, 12 secondes par zaap et 3 secondes par node récolté. Elles ne modélisent pas les combats, les interruptions, les variations de vitesse du joueur, les chargements ni les autres imprévus en jeu. Les résultats servent à comparer des boucles possibles, pas à promettre un rendement réel.
 
-Regeneration :
+## Données
+
+Le fichier `src/generated/dofusData.js` est généré avec :
+
+- la release Dofusdude `dofus3-main` 3.6.6.6 pour les maps, sous-zones, métiers, traductions et zaaps ;
+- l'API Dofusdude pour les noms et icônes des ressources ;
+- l'API DofusDB `recoltables2` pour les emplacements et quantités de nodes par map et cellule.
+
+Pour régénérer ces données :
 
 ```bash
 node scripts/generate_dofus_data.mjs
 ```
 
-Donnees issues de DofusDB. Utilisation soumise a la LPNC-IA 1.0. Le projet doit rester non commercial et respecter les conditions de cette licence.
+Les données issues de DofusDB sont soumises à la LPNC-IA 1.0. Le projet doit rester non commercial et respecter les conditions de cette licence.
 
-## Scripts
+## Développement
+
+Prérequis : Node.js et npm.
 
 ```bash
 npm install
@@ -37,10 +44,10 @@ npm run build
 npm test
 ```
 
-## Deploiement
+## Déploiement
 
-`netlify.toml` publie `dist/` apres `npm run build`.
+Netlify publie le dossier `dist/` après `npm run build`, selon `netlify.toml`.
 
-## Licence
+## Licences et propriété intellectuelle
 
-GPL-3.0-or-later. Dofus, ses cartes et ses illustrations appartiennent a Ankama.
+Le code est sous licence GPL-3.0-or-later. Dofus, ses cartes, ses noms et ses illustrations appartiennent à Ankama. Consulte les conditions des sources de données avant toute redistribution ou réutilisation.
